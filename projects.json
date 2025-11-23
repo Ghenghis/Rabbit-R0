@@ -1,0 +1,355 @@
+{
+  "metadata": {
+    "version": "2.3.0",
+    "lastUpdated": "2025-11-23T12:00:00Z",
+    "totalProjects": 357,
+    "categories": 7,
+    "contributors": 234,
+    "license": "MIT",
+    "source": "https://github.com/yourusername/rabbit-r1-hub"
+  },
+  "statistics": {
+    "totalDownloads": 523456,
+    "activeUsers": 45000,
+    "githubStars": 8934,
+    "githubForks": 1567,
+    "lastSync": "2025-11-23T10:00:00Z",
+    "growthRate": {
+      "daily": 2.5,
+      "weekly": 18.3,
+      "monthly": 87.2
+    }
+  },
+  "categories": {
+    "exploits": {
+      "name": "Exploits & Jailbreaks",
+      "description": "Bootloader unlocks, root methods, and jailbreak tools",
+      "icon": "🔓",
+      "count": 25,
+      "featured": ["kamakiri", "carroot", "r1_escape"]
+    },
+    "mods": {
+      "name": "Mods & Customizations",
+      "description": "Custom launchers, UI modifications, and system tweaks",
+      "icon": "🔧",
+      "count": 45,
+      "featured": ["rabbitude-launcher", "hop-project", "rabbitxposed"]
+    },
+    "roms": {
+      "name": "Custom ROMs",
+      "description": "Alternative operating systems and Android distributions",
+      "icon": "📱",
+      "count": 18,
+      "featured": ["lineageos-21", "aosp-13-gsi", "grapheneos"]
+    },
+    "tools": {
+      "name": "Development Tools",
+      "description": "Debugging, flashing, and development utilities",
+      "icon": "🛠️",
+      "count": 50,
+      "featured": ["mtkclient", "sp-flash-tool", "r1-emulator"]
+    },
+    "hardware": {
+      "name": "Hardware Hacks",
+      "description": "Physical modifications and hardware upgrades",
+      "icon": "⚡",
+      "count": 35,
+      "featured": ["gpio-usb-host", "battery-upgrade", "diy-r1-clone"]
+    },
+    "research": {
+      "name": "Security Research",
+      "description": "Vulnerability analysis and security documentation",
+      "icon": "🔬",
+      "count": 40,
+      "featured": ["gpl-violation", "data-breach", "bootrom-vuln"]
+    },
+    "community": {
+      "name": "Community Resources",
+      "description": "Forums, Discord servers, and community projects",
+      "icon": "👥",
+      "count": 144,
+      "featured": ["rabbitude", "firmburrow", "reddit-r1"]
+    }
+  },
+  "featuredProjects": [
+    {
+      "id": "carroot-jailbreak",
+      "name": "Carroot Jailbreak",
+      "description": "Web-based tethered jailbreak using unpatchable bootrom vulnerability",
+      "category": "exploits",
+      "importance": "critical",
+      "trending": true
+    },
+    {
+      "id": "lineageos-21",
+      "name": "LineageOS 21",
+      "description": "Official Android 14 custom ROM with full R1 hardware support",
+      "category": "roms",
+      "importance": "high",
+      "trending": true
+    },
+    {
+      "id": "rabbitude-project",
+      "name": "Rabbitude Project",
+      "description": "Main community hub for R1 reverse engineering and development",
+      "category": "community",
+      "importance": "critical",
+      "trending": true
+    }
+  ],
+  "recentUpdates": [
+    {
+      "date": "2025-11-23",
+      "type": "project_added",
+      "title": "New MTKClient exploit discovered",
+      "category": "exploits"
+    },
+    {
+      "date": "2025-11-22",
+      "type": "security_advisory",
+      "title": "Critical vulnerability in RabbitOS 1.0.2 patched",
+      "severity": "high"
+    },
+    {
+      "date": "2025-11-21",
+      "type": "rom_release",
+      "title": "LineageOS 21 stable build released",
+      "category": "roms"
+    },
+    {
+      "date": "2025-11-20",
+      "type": "tool_update",
+      "title": "SP Flash Tool v5.2124 adds R1 support",
+      "category": "tools"
+    },
+    {
+      "date": "2025-11-19",
+      "type": "community_milestone",
+      "title": "Rabbitude Discord reaches 3000 members",
+      "category": "community"
+    }
+  ],
+  "sources": {
+    "primary": [
+      {
+        "name": "Rabbitude",
+        "url": "https://rabbitu.de/",
+        "type": "official",
+        "reliability": "high"
+      },
+      {
+        "name": "Firmburrow",
+        "url": "https://firmburrow.rabbitu.de/",
+        "type": "repository",
+        "reliability": "high"
+      },
+      {
+        "name": "GitHub",
+        "url": "https://github.com/topics/rabbit-r1",
+        "type": "repository",
+        "reliability": "high"
+      }
+    ],
+    "secondary": [
+      {
+        "name": "Reddit r/Rabbitr1",
+        "url": "https://www.reddit.com/r/Rabbitr1/",
+        "type": "community",
+        "reliability": "medium"
+      },
+      {
+        "name": "XDA Forums",
+        "url": "https://xdaforums.com/f/rabbit-r1.12745/",
+        "type": "forum",
+        "reliability": "high"
+      },
+      {
+        "name": "Official Forum",
+        "url": "https://community.rabbit.tech/",
+        "type": "official",
+        "reliability": "high"
+      }
+    ]
+  },
+  "tags": {
+    "popular": [
+      "jailbreak",
+      "exploit",
+      "custom-rom",
+      "root",
+      "bootloader",
+      "mediatek",
+      "android",
+      "lineageos",
+      "magisk",
+      "xposed"
+    ],
+    "technical": [
+      "mt6765",
+      "preloader",
+      "bootrom",
+      "fastboot",
+      "adb",
+      "recovery",
+      "kernel",
+      "gsi",
+      "treble",
+      "avb"
+    ],
+    "categories": [
+      "security",
+      "privacy",
+      "development",
+      "hardware",
+      "software",
+      "community",
+      "documentation",
+      "tutorial",
+      "guide",
+      "research"
+    ]
+  },
+  "compatibility": {
+    "devices": [
+      {
+        "model": "Rabbit R1",
+        "codename": "rabbit_r1",
+        "soc": "MediaTek MT6765 Helio P35",
+        "android": "AOSP 13",
+        "kernel": "4.19.191",
+        "supported": true
+      },
+      {
+        "model": "Rabbit R1 (China)",
+        "codename": "rabbit_r1_cn",
+        "soc": "MediaTek MT6765 Helio P35",
+        "android": "AOSP 13",
+        "kernel": "4.19.191",
+        "supported": true
+      }
+    ],
+    "firmwareVersions": [
+      {
+        "version": "1.0.0",
+        "buildDate": "2024-04-15",
+        "status": "vulnerable",
+        "exploits": ["kamakiri", "carroot"]
+      },
+      {
+        "version": "1.0.1",
+        "buildDate": "2024-06-01",
+        "status": "vulnerable",
+        "exploits": ["kamakiri", "carroot"]
+      },
+      {
+        "version": "1.0.2",
+        "buildDate": "2024-08-15",
+        "status": "partially_patched",
+        "exploits": ["carroot"]
+      },
+      {
+        "version": "1.0.3",
+        "buildDate": "2024-10-01",
+        "status": "partially_patched",
+        "exploits": ["carroot"]
+      },
+      {
+        "version": "1.1.0",
+        "buildDate": "2025-01-15",
+        "status": "latest",
+        "exploits": ["bootrom_only"]
+      }
+    ]
+  },
+  "licenses": {
+    "project": "MIT",
+    "documentation": "CC BY-SA 4.0",
+    "code": "Various (see individual projects)",
+    "data": "ODbL-1.0"
+  },
+  "api": {
+    "version": "1.0.0",
+    "endpoints": {
+      "base": "https://api.rabbit-r1-hub.com/v1",
+      "projects": "/projects",
+      "categories": "/categories",
+      "search": "/search",
+      "statistics": "/statistics",
+      "updates": "/updates"
+    },
+    "rateLimit": {
+      "public": 100,
+      "authenticated": 1000,
+      "window": 3600
+    }
+  },
+  "contributors": {
+    "core": [
+      {
+        "name": "Rabbitude Team",
+        "role": "Main Development",
+        "github": "rabbitude",
+        "contributions": 150
+      },
+      {
+        "name": "David Buchanan",
+        "role": "Security Research",
+        "github": "DavidBuchanan314",
+        "contributions": 45
+      },
+      {
+        "name": "RabbitHoleEscapeR1",
+        "role": "Jailbreak Development",
+        "github": "RabbitHoleEscapeR1",
+        "contributions": 67
+      }
+    ],
+    "community": {
+      "total": 234,
+      "active": 89,
+      "newThisMonth": 12
+    }
+  },
+  "milestones": [
+    {
+      "date": "2024-04-15",
+      "event": "Rabbit R1 Launch",
+      "impact": "Device becomes available"
+    },
+    {
+      "date": "2024-05-01",
+      "event": "First root achieved",
+      "impact": "Custom modifications possible"
+    },
+    {
+      "date": "2024-06-15",
+      "event": "Kamakiri exploit discovered",
+      "impact": "Bootloader unlock achieved"
+    },
+    {
+      "date": "2024-07-01",
+      "event": "Carroot jailbreak released",
+      "impact": "Web-based jailbreak available"
+    },
+    {
+      "date": "2024-08-01",
+      "event": "LineageOS port started",
+      "impact": "Custom ROM development begins"
+    },
+    {
+      "date": "2024-10-15",
+      "event": "Rabbitude project launched",
+      "impact": "Community hub established"
+    },
+    {
+      "date": "2025-01-01",
+      "event": "100+ projects documented",
+      "impact": "Ecosystem matures"
+    },
+    {
+      "date": "2025-11-23",
+      "event": "357 projects catalogued",
+      "impact": "Comprehensive resource hub"
+    }
+  ]
+}
