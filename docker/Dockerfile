@@ -8,14 +8,14 @@ RUN apk add --no-cache nodejs npm
 WORKDIR /usr/share/nginx/html
 
 # Copy all project files
-COPY index.html .
+COPY web/index.html .
 COPY js/ ./js/
 COPY css/ ./css/
 COPY assets/ ./assets/
 COPY data/ ./data/
 
 # Copy nginx configuration
-COPY docker/nginx.conf /etc/nginx/nginx.conf
+COPY nginx.conf /etc/nginx/nginx.conf
 
 # Set permissions
 RUN chmod -R 755 /usr/share/nginx/html
