@@ -300,8 +300,7 @@ if ($choice -in "1", "2") {
 if ($choice -eq "1") {
     Write-Host "`n📊 Additional Services:" -ForegroundColor Cyan
     Write-Host "├─ Redis Cache: http://localhost:6379" -ForegroundColor White
-    Write-Host "├─ Prometheus: http://localhost:9090" -ForegroundColor White
-    Write-Host "└─ Grafana: http://localhost:3001 (admin/rabbit123)" -ForegroundColor White
+    Write-Host "└─ Main App: http://localhost:3000" -ForegroundColor White
 }
 
 Write-Host "`n✨ Tips:" -ForegroundColor Yellow

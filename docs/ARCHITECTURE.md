@@ -226,9 +226,9 @@ sequenceDiagram
 ### Monitoring
 | Technology | Version | Purpose |
 |------------|---------|---------|
-| Prometheus | 2.47+ | Metrics |
-| Grafana | 10.2+ | Visualization |
-| Sentry | Latest | Error tracking |
+| Prometheus | 2.47+ | Metrics (Enterprise/Future) |
+| Grafana | 10.2+ | Visualization (Enterprise/Future) |
+| Sentry | Latest | Error tracking (Enterprise/Future) |
 
 ## Security Architecture
 

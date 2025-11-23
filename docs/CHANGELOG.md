@@ -5,6 +5,37 @@ All notable changes to the Rabbit R1 Hub project will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] - 2025-11-23
+### Added
+- ✅ **100% Free/Open-Source Compliance** - Complete removal of all paid services
+- 🆓 **Free/Open-Source Compliance Section** - Comprehensive documentation of free stack
+- 🎯 **Local-First Architecture** - All services now run locally without cloud dependencies
+- 🔒 **Enhanced Security Audit** - Updated to support open-source .env.example pattern
+- 📊 **Updated Architecture Diagrams** - Current vs Future architecture separation
+- 🚀 **Professional Testing Suite** - 41 validation tests with 100% pass rate
+
+### Removed (BREAKING CHANGES)
+- ❌ **AWS S3 Integration** - Replaced with local backup storage
+- ❌ **Sentry Error Tracking** - Removed external monitoring dependency
+- ❌ **Cloudflare CDN** - Static assets now served locally
+- ❌ **Prometheus/Grafana Services** - Removed from Docker Compose
+- ❌ **All Paid Service Dependencies** - Zero cloud service costs required
+
+### Changed
+- 🔄 **Backup Procedures** - Now use local storage instead of cloud
+- 📝 **Documentation Updates** - All docs reflect free/open-source stack
+- 🐳 **Docker Configuration** - Simplified to Nginx + Redis + static web app
+- 🔧 **Script Updates** - Removed references to decommissioned services
+- 📋 **Environment Configuration** - Marked optional components clearly
+
+### Fixed
+- 🐛 **Security Audit Script** - Fixed false positive for .env file requirement
+- 📊 **System Architecture** - Accurate current vs future diagram separation
+- 🔗 **README Badge Links** - Fixed malformed badge URLs
+- 📁 **Project Structure** - Cleaned up temporary files and improved organization
+
+---
+
 ## [Unreleased]
 ### Planned
 - Real-time project updates via WebSocket

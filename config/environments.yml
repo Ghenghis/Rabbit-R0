@@ -1,0 +1,154 @@
+# Enterprise Environment Configuration
+# Rabbit R1 Hub - Production Environment Management
+
+environments:
+  development:
+    name: "Development"
+    description: "Local development environment"
+    debug: true
+    monitoring:
+      enabled: true
+      level: "debug"
+      console: true
+    security:
+      csrf: true
+      rateLimiting: false
+      ssl: false
+    database:
+      type: "sqlite"
+      path: "./data/dev.db"
+    api:
+      baseUrl: "http://localhost:3000"
+      timeout: 10000
+    features:
+      hotReload: true
+      debugMode: true
+      mockData: true
+
+  staging:
+    name: "Staging"
+    description: "Pre-production testing environment"
+    debug: false
+    monitoring:
+      enabled: true
+      level: "info"
+      console: false
+    security:
+      csrf: true
+      rateLimiting: true
+      ssl: true
+    database:
+      type: "postgresql"
+      host: "staging-db.rabbit-r1-hub.com"
+      port: 5432
+      name: "rabbit_r1_staging"
+    api:
+      baseUrl: "https://staging.rabbit-r1-hub.com"
+      timeout: 5000
+    features:
+      hotReload: false
+      debugMode: false
+      mockData: false
+
+  production:
+    name: "Production"
+    description: "Live production environment"
+    debug: false
+    monitoring:
+      enabled: true
+      level: "warn"
+      console: false
+      alerting: true
+    security:
+      csrf: true
+      rateLimiting: true
+      ssl: true
+      headers:
+        csp: true
+        hsts: true
+        xss: true
+    database:
+      type: "postgresql"
+      host: "prod-db.rabbit-r1-hub.com"
+      port: 5432
+      name: "rabbit_r1_prod"
+      ssl: true
+      pool:
+        min: 5
+        max: 20
+    api:
+      baseUrl: "https://api.rabbit-r1-hub.com"
+      timeout: 3000
+      retries: 3
+    features:
+      hotReload: false
+      debugMode: false
+      mockData: false
+      caching: true
+      cdn: true
+
+# Security Configuration
+security:
+  session:
+    timeout: 1800000  # 30 minutes in milliseconds
+    secure: true
+    httpOnly: true
+    sameSite: "strict"
+  rateLimit:
+    windowMs: 900000  # 15 minutes
+    max: 100
+    message: "Too many requests from this IP"
+  cors:
+    origins: ["https://rabbit-r1-hub.com", "https://www.rabbit-r1-hub.com"]
+    credentials: true
+
+# Monitoring Configuration
+monitoring:
+  metrics:
+    enabled: true
+    interval: 30000  # 30 seconds
+    endpoint: "/api/monitoring/metrics"
+  health:
+    enabled: true
+    endpoint: "/health"
+    checks: ["database", "redis", "external_apis"]
+  logging:
+    level: "info"
+    format: "json"
+    endpoint: "/api/logs"
+
+# Performance Configuration
+performance:
+  caching:
+    enabled: true
+    ttl: 3600000  # 1 hour
+    maxSize: 1000
+  compression:
+    enabled: true
+    threshold: 1024
+  # Note: CDN removed for free/open-source compliance
+# Static assets are served locally
+
+# Backup Configuration
+backup:
+  enabled: true
+  schedule: "0 2 * * *"  # Daily at 2 AM
+  retention: 30  # days
+  storage:
+    type: "local"
+    directory: "./backups"
+
+# Compliance Configuration
+compliance:
+  gdpr:
+    enabled: true
+    dataRetention: 365  # days
+    anonymization: true
+  audit:
+    enabled: true
+    logLevel: "info"
+    retention: 2555  # 7 years
+  encryption:
+    atRest: true
+    inTransit: true
+    algorithm: "AES-256"

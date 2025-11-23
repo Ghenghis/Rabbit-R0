@@ -417,8 +417,7 @@ fi
 if [ "$choice" = "1" ]; then
     echo -e "\n${CYAN}📊 Additional Services:${NC}"
     echo -e "├─ Redis Cache: ${WHITE}http://localhost:6379${NC}"
-    echo -e "├─ Prometheus: ${WHITE}http://localhost:9090${NC}"
-    echo -e "└─ Grafana: ${WHITE}http://localhost:3001${NC} (admin/rabbit123)"
+    echo -e "└─ Main App: ${WHITE}http://localhost:3000${NC}"
 fi
 
 # Display tips

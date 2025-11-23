@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Rabbit R1 Hub | Complete Resource Center | Nov 2025</title>
     <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+    
+    <!-- Enterprise Security Headers -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: *.githubusercontent.com; connect-src 'self' https://api.github.com https://api.rabbit-r1-hub.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
     <style>
         /* R1 Perfect Design System */
         :root {
@@ -920,16 +928,152 @@
         <div class="ptt-button" id="pttButton">🎤</div>
     </div>
 
+    <!-- Enterprise Security & Monitoring -->
+    <script src="../js/security.js"></script>
+    <script src="../js/monitoring.js"></script>
     <script src="../js/app.js"></script>
     <script src="../data/database.js"></script>
     <script>
-        // Initialize on load
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loadingScreen').classList.add('hidden');
-                initializeApp();
-            }, 2000);
-        });
+        // Production-Ready Error Boundary
+        class ErrorBoundary {
+            constructor() {
+                this.setupErrorHandlers();
+            }
+            
+            setupErrorHandlers() {
+                window.addEventListener('error', (e) => {
+                    this.handleError(e.error, 'JavaScript Error');
+                });
+                
+                window.addEventListener('unhandledrejection', (e) => {
+                    this.handleError(e.reason, 'Unhandled Promise Rejection');
+                });
+            }
+            
+            handleError(error, type) {
+                console.error(`🚨 ${type}:`, error);
+                
+                // Track error in monitoring
+                if (window.monitoringManager) {
+                    window.monitoringManager.trackError('boundary', {
+                        type: type,
+                        message: error?.message || 'Unknown error',
+                        stack: error?.stack
+                    });
+                }
+                
+                // Show user-friendly error
+                this.showErrorPage(type, error);
+            }
+            
+            showErrorPage(type, error) {
+                const loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    loadingScreen.innerHTML = `
+                        <div class="loading-logo" style="background: var(--r1-danger);">
+                            ⚠️
+                        </div>
+                        <div class="loading-text">Application Error</div>
+                        <div style="color: rgba(255,255,255,0.7); text-align: center; max-width: 300px; margin-top: 20px;">
+                            ${type}. Please refresh the page or contact support.
+                        </div>
+                        <button onclick="location.reload()" style="
+                            margin-top: 20px;
+                            padding: 10px 20px;
+                            background: var(--r1-orange);
+                            color: white;
+                            border: none;
+                            border-radius: 20px;
+                            cursor: pointer;
+                            font-size: 14px;
+                        ">Refresh Page</button>
+                    `;
+                }
+            }
+        }
+        
+        // Initialize Error Boundary
+        const errorBoundary = new ErrorBoundary();
+        
+        // Production-Ready Application Initialization
+        async function initializeProductionApp() {
+            try {
+                console.log('🚀 Initializing Rabbit R1 Hub Production...');
+                
+                // Step 1: Initialize Security
+                if (window.securityManager) {
+                    console.log('🔒 Initializing security...');
+                    // Security manager auto-initializes
+                } else {
+                    throw new Error('Security manager not loaded');
+                }
+                
+                // Step 2: Initialize Monitoring
+                if (window.monitoringManager) {
+                    console.log('📊 Initializing monitoring...');
+                    // Monitoring manager auto-initializes
+                } else {
+                    throw new Error('Monitoring manager not loaded');
+                }
+                
+                // Step 3: Initialize Application
+                if (window.initializeApp) {
+                    console.log('🐰 Initializing application...');
+                    await window.initializeApp();
+                } else {
+                    throw new Error('Application initializer not found');
+                }
+                
+                // Step 4: Hide loading screen
+                const loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    loadingScreen.classList.add('hidden');
+                }
+                
+                // Step 5: Log successful initialization
+                console.log('✅ Rabbit R1 Hub Production initialized successfully!');
+                
+                // Track initialization success
+                if (window.monitoringManager) {
+                    window.monitoringManager.sendMetrics('initialization', {
+                        status: 'success',
+                        timestamp: new Date().toISOString(),
+                        loadTime: performance.now()
+                    });
+                }
+                
+            } catch (error) {
+                console.error('❌ Failed to initialize application:', error);
+                errorBoundary.handleError(error, 'Application Initialization Failed');
+                
+                // Track initialization failure
+                if (window.monitoringManager) {
+                    window.monitoringManager.sendMetrics('initialization', {
+                        status: 'failed',
+                        error: error.message,
+                        timestamp: new Date().toISOString()
+                    });
+                }
+            }
+        }
+        
+        // Initialize on DOMContentLoaded (faster than load)
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                setTimeout(initializeProductionApp, 1000); // 1 second delay for branding
+            });
+        } else {
+            setTimeout(initializeProductionApp, 1000);
+        }
+        
+        // Fallback for very slow connections
+        setTimeout(() => {
+            const loadingScreen = document.getElementById('loadingScreen');
+            if (loadingScreen && !loadingScreen.classList.contains('hidden')) {
+                console.warn('⚠️ Slow initialization detected, forcing app start...');
+                initializeProductionApp();
+            }
+        }, 10000); // 10 second timeout
     </script>
 </body>
 </html>
